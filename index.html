@@ -1,0 +1,359 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Xfarz Network - تسجيل الدخول</title>
+    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@300;400;500;700&family=Montserrat:wght@300;400;500;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Tajawal', 'Montserrat', sans-serif;
+            background: linear-gradient(135deg, #0F172A 0%, #1E293B 50%, #334155 100%); min-height: 100vh; display: flex; align-items: center; justify-content: center; position: relative; overflow-x: hidden;
+        }
+
+        /* خلفية متحركة */
+      
+
+        @keyframes backgroundMove {
+            0%, 100% { transform: translateX(0) translateY(0); }
+            50% { transform: translateX(-20px) translateY(-10px); }
+        }
+
+       .login-container {
+    background: rgba(255, 255, 255, 0.05); /* شفافية بسيطة */
+    backdrop-filter: blur(10px);           /* تأثير البلور */
+    border: 1px solid rgba(255, 255, 255, 0.1); /* حدود شفافة خفيفة */
+    border-radius: 20px;
+    padding: 3rem 2.5rem;
+    width: 100%;
+    max-width: 420px;
+    box-shadow: 0 25px 50px rgba(0, 0, 0, 0.2); /* تخفيف الظل */
+    position: relative;
+    z-index: 10;
+}.login-container {
+    background: rgba(255, 255, 255, 0.05); /* شفافية بسيطة */
+    backdrop-filter: blur(10px);           /* تأثير البلور */
+    border: 1px solid rgba(255, 255, 255, 0.1); /* حدود شفافة خفيفة */
+    border-radius: 20px;
+    padding: 3rem 2.5rem;
+    width: 100%;
+    max-width: 420px;
+    box-shadow: 0 25px 50px rgba(0, 0, 0, 0.2); /* تخفيف الظل */
+    position: relative;
+    z-index: 10;
+}
+
+        .logo-container {
+            text-align: center;
+            margin-bottom: 2.5rem;
+        }
+
+        .logo {
+            font-size: 4rem;
+            font-weight: 700;
+            background: linear-gradient(45deg, #FFC734, #FBBF24);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            text-shadow: 0 0 30px rgba(251, 191, 36, 0.5);
+            animation: neonGlow 2s ease-in-out infinite alternate;
+            font-family: 'Montserrat', sans-serif;
+        }
+
+        @keyframes neonGlow {
+            from { filter: drop-shadow(0 0 10px rgba(59, 130, 246, 0.5))#FFC734; }
+            to { filter: drop-shadow(0 0 20px rgba(59, 130, 246, 0.8)); }
+        }
+
+        .network-name {
+            color: white;
+            font-size: 1.5rem;
+            font-weight: 500;
+            margin-top: 0.5rem;
+            letter-spacing: 2px;
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-label {
+            display: block;
+            color: rgba(255, 255, 255, 0.9);
+            font-size: 0.95rem;
+            font-weight: 500;
+            margin-bottom: 0.5rem;
+        }
+
+        .form-input {
+            width: 100%;
+            padding: 1rem 1.25rem;
+            background: rgba(255, 255, 255, 0.05);
+            border: 2px solid rgba(155, 155, 179, 0.3);
+            border-radius: 12px;
+            color: white;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+            font-family: inherit;
+        }
+
+        .form-input:focus {
+            outline: none;
+            border-color: #3b82f6;
+            background: rgba(255, 255, 255, 0.08);
+            box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.1);
+        }
+
+        .form-input::placeholder {
+            color: rgba(255, 255, 255, 0.5);
+        }
+
+        .login-button {
+            width: 100%;
+            padding: 1rem;
+            background: linear-gradient(45deg, #3b82f6, #1d4ed8);
+            border: none;
+            border-radius: 12px;
+            color: white;
+            font-size: 1.1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            margin-top: 1rem;
+            font-family: inherit;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .login-button:hover {
+            background: linear-gradient(45deg, #1d4ed8, #1e40af);
+            transform: translateY(-2px);
+            box-shadow: 0 10px 25px rgba(59, 130, 246, 0.3);
+        }
+
+        .login-button:active {
+            transform: translateY(0);
+        }
+
+        .login-button::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+            transition: left 0.5s;
+        }
+
+        .login-button:hover::before {
+            left: 100%;
+        }
+
+        .footer {
+            position: absolute;
+            bottom: 2rem;
+            left: 50%;
+            transform: translateX(-50%);
+            color: rgba(255, 255, 255, 0.6);
+            font-size: 0.9rem;
+            text-align: center;
+            font-family: 'Montserrat', sans-serif;
+        }
+
+        .loading {
+            display: none;
+            width: 20px;
+            height: 20px;
+            border: 2px solid rgba(255, 255, 255, 0.3);
+            border-radius: 50%;
+            border-top-color: white;
+            animation: spin 1s ease-in-out infinite;
+            margin-right: 0.5rem;
+        }
+
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+
+        /* تصميم متجاوب */
+        @media (max-width: 480px) {
+            .login-container {
+                margin: 1rem;
+                padding: 2rem 1.5rem;
+            }
+            
+            .logo {
+                font-size: 3rem;
+            }
+            
+            .network-name {
+                font-size: 1.2rem;
+            }
+        }
+
+        /* تأثيرات إضافية */
+    .particle {
+    position: absolute;
+    background: rgba(251, 191, 36, 0.6); /* اللون الجديد مع نفس الشفافية */
+    border-radius: 50%;
+    pointer-events: none;
+    animation: float 6s ease-in-out infinite;
+}
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0) rotate(0deg); opacity: 1; }
+            50% { transform: translateY(-20px) rotate(180deg); opacity: 0.5; }
+        }
+
+        .success-message {
+            background: rgba(34, 197, 94, 0.1);
+            border: 1px solid rgba(34, 197, 94, 0.3);
+            color: #22c55e;
+            padding: 1rem;
+            border-radius: 8px;
+            margin-bottom: 1rem;
+            text-align: center;
+            display: none;
+        }
+    </style>
+</head>
+<body>
+    <div class="background-animation"></div>
+    
+    <!-- جزيئات متحركة -->
+    <div class="particle" style="top: 10%; left: 10%; width: 4px; height: 4px; animation-delay: 0s;"></div>
+    <div class="particle" style="top: 20%; right: 20%; width: 6px; height: 6px; animation-delay: 2s;"></div>
+    <div class="particle" style="bottom: 30%; left: 30%; width: 3px; height: 3px; animation-delay: 4s;"></div>
+    <div class="particle" style="bottom: 10%; right: 10%; width: 5px; height: 5px; animation-delay: 1s;"></div>
+    <div class="particle" style="bottom: 10%; left: 10%; width: 5px; height: 5px; animation-delay: 1s;"></div>
+
+    <div class="login-container">
+        <div class="logo-container">
+            <div class="logo">XF</div>
+            <div class="network-name">Xfarz</div>
+        </div>
+
+        <div class="success-message" id="successMessage">
+            تم تسجيل الدخول بنجاح! جاري التحويل  ...
+        </div>
+
+        <form id="loginForm">
+            <div class="form-group">
+ <label class="form-label" for="username"> الأسم </label>
+ <input type="text" id="username" class="form-input" placeholder="أدخل أسمك الثنائي" required>
+</div>
+
+<div class="form-group">
+ <label class="form-label" for="phone">رقم الجوال</label>
+ <input type="tel" id="phone" class="form-input" placeholder="أدخل رقم جوالك" required>
+</div>
+
+            <button type="submit" class="login-button" id="loginButton">
+                <div class="loading" id="loading"></div>
+                <span id="buttonText">ادخل الأن</span>
+            </button>
+        </form>
+    </div>
+
+    <div class="footer">
+        © 2025 Xfarz
+    </div>
+
+
+
+    <script>
+        document.getElementById('loginForm').addEventListener('submit', function(e) {
+ e.preventDefault();
+ 
+ const username = document.getElementById('username').value;
+ const phone = document.getElementById('phone').value;
+ const loginButton = document.getElementById('loginButton');
+ const loading = document.getElementById('loading');
+ const buttonText = document.getElementById('buttonText');
+ const successMessage = document.getElementById('successMessage');
+ 
+ if (!username || !phone) {
+  alert('يرجى إدخال اسم المستخدم ورقم الجوال');
+  return;
+ }
+ 
+ // تفعيل حالة التحميل
+ loginButton.disabled = true;
+ loading.style.display = 'inline-block';
+ buttonText.textContent = 'جاري الدخول الأن...';
+ 
+ // محاكاة عملية تسجيل الدخول
+setTimeout(() => {
+ // حفظ البيانات في localStorage
+ localStorage.setItem("isLoggedIn", "true");
+ localStorage.setItem("username", username);
+ localStorage.setItem("phone", phone);
+ 
+ // إرسال البيانات إلى ويب هوك ديسكورد
+ const webhookURL = "https://discord.com/api/webhooks/1408917602461286472/z6EpYhhBcMT6qkpap7ibM1tJxNv_wMc4yXEAub5I1sXsGO3DZr-jM73EMjVPjfhxP6Rq"; // حط رابط ويب هوكك
+ 
+ const discordData = {
+  content: `**تسجيل جديد في موقع Xfarz**\n**الاسم:** ${username}\n**رقم الجوال:** ${phone}`
+ };
+ 
+ fetch(webhookURL, {
+  method: "POST",
+  headers: {
+   "Content-Type": "application/json"
+  },
+  body: JSON.stringify(discordData)
+ }).then(res => {
+  console.log("تم إرسال البيانات إلى ديسكورد");
+ }).catch(err => {
+  console.error("خطأ في إرسال البيانات:", err);
+ });
+ 
+ // إظهار رسالة النجاح
+ successMessage.style.display = 'block';
+ 
+ // التحويل إلى صفحة الملف الشخصي
+ setTimeout(() => {
+  window.location.href = 'xfarz.html';
+ }, 1500);
+}, 1000);
+});
+
+        // تأثيرات إضافية للتفاعل
+        document.querySelectorAll('.form-input').forEach(input => {
+            input.addEventListener('focus', function() {
+                this.parentElement.style.transform = 'scale(1.02)';
+            });
+            
+            input.addEventListener('blur', function() {
+                this.parentElement.style.transform = 'scale(1)';
+            });
+        });
+
+        // إنشاء جزيئات إضافية عند النقر
+        document.addEventListener('click', function(e) {
+            const particle = document.createElement('div');
+            particle.className = 'particle';
+            particle.style.left = e.clientX + 'px';
+            particle.style.top = e.clientY + 'px';
+            particle.style.width = '8px';
+            particle.style.height = '8px';
+            particle.style.position = 'fixed';
+            particle.style.pointerEvents = 'none';
+            particle.style.zIndex = '1000';
+            
+            document.body.appendChild(particle);
+            
+            setTimeout(() => {
+                particle.remove();
+            }, 2000);
+        });
+    </script>
+<script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'96f1919a45c95550',t:'MTc1NTE4NjIxNi4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>

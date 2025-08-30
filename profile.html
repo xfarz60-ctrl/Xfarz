@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>xfarz - مطور محترف</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        * {
+            font-family: 'Cairo', sans-serif;
+        }
+        
+        .gradient-bg {
+            background: linear-gradient(135deg, #0F172A 0%, #1E293B 50%, #334155 100%);#42445A
+        }
+        
+        .gold-accent {
+            background: linear-gradient(45deg, #FBBF24, #F59E0B);#42445A
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        
+        .neon-glow {
+            box-shadow: 0 0 20px rgba(59, 130, 246, 0.5);#42445A
+        }
+        
+        .fade-in {
+            opacity: 0;
+            transform: translateY(30px);
+            animation: fadeInUp 1s ease-out forwards;
+        }
+        
+        .fade-in-delay-1 { animation-delay: 0.2s; }
+        .fade-in-delay-2 { animation-delay: 0.4s; }
+        .fade-in-delay-3 { animation-delay: 0.6s; }
+        .fade-in-delay-4 { animation-delay: 0.8s; }
+        
+        @keyframes fadeInUp {
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        .hover-lift {
+            transition: all 0.3s ease;
+        }
+        
+        .hover-lift:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+        }
+        
+        .pulse-glow {
+            animation: pulseGlow 2s infinite;
+        }
+        
+        @keyframes pulseGlow {
+            0%, 100% { box-shadow: 0 0 20px rgba(59, 130, 246, 0.4);rgba(59, 130, 246, 0.5) }
+            50% { box-shadow: 0 0 30px rgba(59, 130, 246, 0.8); }
+        }
+        
+        .typing-animation {
+            overflow: hidden;
+            border-right: 3px solid #FBBF24;
+            white-space: nowrap;
+            animation: typing 3s steps(20, end), blink-caret 0.75s step-end infinite;
+        }
+        
+        @keyframes typing {
+            from { width: 0; }
+            to { width: 100%; }
+        }
+        
+        @keyframes blink-caret {
+            from, to { border-color: transparent; }
+            50% { border-color: #FBBF24; }
+        }
+    </style>
+</head>
+<body class="gradient-bg min-h-screen text-white">
+ 
+ 
+<!-- Header -->
+<header class="bg-white/10 backdrop-blur-md border-b border-white/20 shadow-lg sticky top-0 z-50">
+ <div class="max-w-6xl mx-auto px-6 py-4">
+  <nav class="flex justify-between items-center">
+   <!-- Logo -->
+   <div class="text-2xl font-bold gold-accent fade-in">xfarz</div>
+   
+   <!-- الروابط (كمبيوتر) -->
+ <div class="hidden md:flex items-center space-x-8 space-x-reverse">
+ <a href="profile.html" class="hover:[color:#FBBF24] transition-colors fade-in fade-in-delay-1">الملف الشخصي</a>
+ <a href="xfarz.html" class="hover:[color:#FBBF24] transition-colors fade-in fade-in-delay-2">الرئيسية</a>
+ <span id="username-display" class="font-semibold"></span>
+</div>
+
+<!-- زر البرجر (للموبايل فقط) -->
+<button id="menu-toggle" class="md:hidden text-2xl focus:outline-none">
+ <i class="fas fa-bars"></i>
+</button>
+</nav>
+</div>
+</header>
+
+<!-- خلفية القائمة (تظهر عند الفتح) -->
+<div id="overlay" class="fixed inset-0 bg-black/50 hidden md:hidden z-40"></div>
+
+<!-- القائمة الجانبية (جوال فقط) -->
+<div id="mobile-menu" class="fixed top-0 left-0 w-56 h-full bg-white/10 backdrop-blur-md border-r border-white/20 shadow-lg transform -translate-x-full transition-transform duration-300 md:hidden z-50 flex flex-col p-6">
+ <!-- الهيدر الصغير للقائمة -->
+ <div class="flex justify-between items-center mb-6">
+  <span id="username-mobile" class="text-lg font-semibold"></span>
+  <button id="menu-close" class="text-3xl text-white">&times;</button>
+ </div>
+ 
+ <!-- روابط -->
+ <div class="flex flex-col space-y-6">
+  <a href="profile.html" class="text-lg hover:[color:#FBBF24] transition-colors">الملف الشخصي</a>
+  <a href="xfarz.html" class="text-lg hover:[color:#FBBF24] transition-colors">الرئيسية</a>
+ </div>
+ 
+ <!-- زر تسجيل الخروج (مثبت أسفل القائمة) -->
+ <div class="mt-auto">
+  <button id="logout-btn" class="w-full text-red-400 hover:text-red-600 font-semibold py-2 px-4">
+   تسجيل الخروج
+  </button>
+ </div>
+</div>
+
+
+
+    
+    
+<!-- Profile Section -->
+<section class="min-h-screen flex items-center justify-center px-6 bg-gradient-to-br from-gray-900 via-gray-800 to-gray-900">
+ <div class="bg-white/10 backdrop-blur-md rounded-3xl p-10 max-w-sm w-full text-center shadow-xl border border-white/20 hover:shadow-2xl hover-lift transition-all">
+  
+  <!-- عنوان البطاقة -->
+  <h1 class="text-3xl font-bold mb-6 text-blue-400">الملف الشخصي</h1>
+  
+  <!-- بيانات المستخدم -->
+  <div class="mb-6 space-y-3">
+   <p class="text-lg">👤 اسم المستخدم: <span id="username" class="font-semibold text-yellow-400"></span></p>
+   <p class="text-lg">📱 رقم الجوال: <span id="phone" class="font-semibold text-yellow-400"></span></p>
+  </div>
+  
+  <!-- زر تسجيل الخروج -->
+  <!-- <button id="logout" class="bg-red-600 px-8 py-3 rounded-lg hover:bg-red-700 transition-all font-semibold w-full">
+   تسجيل الخروج
+  </button> -->
+  
+ </div>
+</section>
+    
+    <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
+    
+    
+    <script>
+     document.addEventListener("DOMContentLoaded", function() {
+      if (localStorage.getItem("isLoggedIn") !== "true") {
+       window.location.href = "login.html";
+      }
+      document.getElementById("username").textContent = localStorage.getItem("username");
+      document.getElementById("phone").textContent = localStorage.getItem("phone");
+      
+      document.getElementById("logout").addEventListener("click", function() {
+       localStorage.clear();
+       window.location.href = "login.html";
+      });
+     });
+    </script>
+
+
+
+
+<script>
+ const webhookURL = "https://discord.com/api/webhooks/1407439394041888982/ouqg1hYdbK0Dw8uCWIRyRBhpiwtJclewZa85aKvWPkEDv28k9iRS15wp-AsrahAP6fGp"; // حط هنا ويب هوك حقك
+ 
+ const contactForm = document.getElementById('contact-form');
+ const button = document.getElementById('contactSubmit');
+ const buttonText = document.getElementById('buttonText');
+ const buttonIcon = document.getElementById('buttonIcon');
+ 
+ contactForm.addEventListener('submit', async function(e) {
+  e.preventDefault();
+  
+  // تغيير النص وتشغيل أيقونة الدوران
+  buttonText.textContent = 'جاري الإرسال...';
+  buttonIcon.classList.add('fa-spin');
+  button.disabled = true;
+  
+  const formElements = this.elements;
+  const data = {
+ content: `<@&1407445408128700466> **طلب جديد من موقع xfarz:**\n**الاسم:** ${formElements['from_name'].value}\n**رقم الجوال:** ${formElements['phone'].value}\n**البريد:** ${formElements['from_email'].value}\n**الطلب:** ${formElements['message'].value}`
+};
+  
+  try {
+   const response = await fetch(webhookURL, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify(data)
+   });
+   
+   if (response.ok) {
+    // تغيير النص والأيقونة بعد الإرسال
+    buttonText.textContent = 'تم الإرسال بنجاح!';
+    buttonIcon.classList.remove('fa-spin');
+    buttonIcon.classList.remove('fa-paper-plane');
+    buttonIcon.classList.add('fa-check');
+    
+    contactForm.reset(); // تفريغ الفورم
+    
+    // إعادة الزر لوضعه الطبيعي بعد 2 ثانية
+    setTimeout(() => {
+     buttonText.textContent = 'إرسال الرسالة';
+     buttonIcon.classList.remove('fa-check');
+     buttonIcon.classList.add('fa-paper-plane');
+     button.disabled = false;
+    }, 2000);
+   } else {
+    throw new Error('حدث خطأ أثناء الإرسال');
+   }
+  } catch (err) {
+   alert(err.message);
+   buttonText.textContent = 'إرسال الرسالة';
+   buttonIcon.classList.remove('fa-spin');
+   button.disabled = false;
+  }
+ });
+</script>
+
+
+
+
+<script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'97034a55c6b65928',t:'MTc1NTM3MjA0MS4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script>
+
+
+
+
+<script>
+ document.addEventListener("DOMContentLoaded", function() {
+  // التحقق من تسجيل الدخول
+  if (localStorage.getItem("isLoggedIn") !== "true") {
+   window.location.href = "index.html";
+  }
+  
+  
+  // عرض اسم المستخدم مع "مرحباً"
+const user = localStorage.getItem("username");
+if (user) {
+ const usernameHtml = `<span class="text-white">مرحباً،</span> <span class="font-bold" style="color:#F59E0B">${user}</span>`;
+ document.getElementById("username-display").innerHTML = usernameHtml;
+ document.getElementById("username-mobile").innerHTML = usernameHtml;
+}
+  
+  // عناصر التحكم
+  const menuToggle = document.getElementById("menu-toggle");
+  const menuClose = document.getElementById("menu-close");
+  const mobileMenu = document.getElementById("mobile-menu");
+  const overlay = document.getElementById("overlay");
+  
+  function closeMenu() {
+   mobileMenu.classList.add("-translate-x-full");
+   overlay.classList.add("hidden");
+  }
+  
+  menuToggle.addEventListener("click", function() {
+   mobileMenu.classList.remove("-translate-x-full");
+   overlay.classList.remove("hidden");
+  });
+  
+  menuClose.addEventListener("click", closeMenu);
+  overlay.addEventListener("click", closeMenu);
+  
+  // لمس أي مكان يقفل القائمة
+  document.addEventListener("click", function(e) {
+   if (!mobileMenu.contains(e.target) && !menuToggle.contains(e.target)) {
+    closeMenu();
+   }
+  });
+  
+  // زر تسجيل الخروج
+  document.getElementById("logout-btn").addEventListener("click", function() {
+   localStorage.removeItem("isLoggedIn");
+   localStorage.removeItem("username");
+   window.location.href = "index.html";
+  });
+ });
+</script>
+
+</body>
+</html>
